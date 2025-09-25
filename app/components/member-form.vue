@@ -115,8 +115,9 @@ const emit = defineEmits<Emit>();
     :title="isEditMode ? '編輯會員' : '新增會員'"
     width="500px"
     @close="onDialogClose"
+    class="dark-dialog"
   )
-    ElForm(ref="formRef" :model="formModel" :rules="formRules" label-width="80px")
+    ElForm(ref="formRef" :model="formModel" :rules="formRules" label-width="80px" class="dark-form")
       //- -- 姓名 --
       ElFormItem(label="姓名" prop="name")
         ElInput(v-model="formModel.name" placeholder="請輸入姓名" maxlength="200")
@@ -139,8 +140,43 @@ const emit = defineEmits<Emit>();
 </template>
 
 <style lang="scss" scoped>
-// -- 佈局 --------------------------------------------------------------------------------------------
-.MemberForm {
-  // 組件根元素
+// -- 深色主題對話框與表單 --
+:global(.dark-dialog) {
+  background-color: rgba(25, 26, 46, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  .el-dialog__title {
+    color: #fff;
+  }
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #fff;
+  }
+}
+
+:deep(.dark-form) {
+  .el-form-item__label {
+    color: #a6aebb;
+  }
+  .el-input__wrapper {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: none;
+  }
+  .el-input__inner {
+    color: #fff;
+  }
+  .el-radio-button__inner {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #a6aebb;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .el-radio-button__original-radio:checked + .el-radio-button__inner {
+    background-color: #4facf7;
+    border-color: #4facf7;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(79, 172, 247, 0.5);
+  }
 }
 </style>

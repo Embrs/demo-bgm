@@ -2,9 +2,9 @@
 // -- 引入 --------------------------------------------------------------------------------------------
 import {
   User,
-  ShoppingCart,
-  ChatLineRound,
-  Warning,
+  Coin,
+  MessageBox,
+  List,
 } from '@element-plus/icons-vue';
 
 // -- 資料 --------------------------------------------------------------------------------------------
@@ -12,6 +12,13 @@ definePageMeta({
   layout: 'admin',
   middleware: 'auth',
 });
+
+const summaryData = ref([
+  { title: '今日訪客', value: '1,234', icon: User, color: '#409eff' },
+  { title: '銷售額', value: '￥12,345', icon: Coin, color: '#67c23a' },
+  { title: '新訊息', value: '56', icon: MessageBox, color: '#e6a23c' },
+  { title: '待辦事項', value: '12', icon: List, color: '#f56c6c' },
+]);
 
 // -- 接收事件 -----------------------------------------------------------------------------------------
 // (目前無...)
@@ -41,46 +48,19 @@ definePageMeta({
   h1.DashboardPage__title Dashboard
 
   //- -- 數據卡片區 --
-  ElRow(:gutter="20")
-    ElCol(:span="6")
-      ElCard(shadow="hover")
-        .DashboardPage__card
-          .DashboardPage__card-icon.is-blue
-            ElIcon
-              User
-          .DashboardPage__card-content
-            .DashboardPage__card-label 今日訪客
-            .DashboardPage__card-value 1,234
-
-    ElCol(:span="6")
-      ElCard(shadow="hover")
-        .DashboardPage__card
-          .DashboardPage__card-icon.is-green
-            ElIcon
-              ShoppingCart
-          .DashboardPage__card-content
-            .DashboardPage__card-label 銷售額
-            .DashboardPage__card-value ￥12,345
-
-    ElCol(:span="6")
-      ElCard(shadow="hover")
-        .DashboardPage__card
-          .DashboardPage__card-icon.is-orange
-            ElIcon
-              ChatLineRound
-          .DashboardPage__card-content
-            .DashboardPage__card-label 新訊息
-            .DashboardPage__card-value 56
-
-    ElCol(:span="6")
-      ElCard(shadow="hover")
-        .DashboardPage__card
-          .DashboardPage__card-icon.is-red
-            ElIcon
-              Warning
-          .DashboardPage__card-content
-            .DashboardPage__card-label 待辦事項
-            .DashboardPage__card-value 12
+  ElRow(:gutter="24")
+    ElCol(
+      v-for="(item, index) in summaryData"
+      :key="index"
+      :span="6"
+    )
+      .DashboardPage__card
+        .DashboardPage__card-icon(:style="{ backgroundColor: item.color }")
+          ElIcon
+            component(:is="item.icon")
+        .DashboardPage__card-content
+          .DashboardPage__card-label {{ item.title }}
+          .DashboardPage__card-value {{ item.value }}
 
 </template>
 
@@ -88,47 +68,53 @@ definePageMeta({
 // -- 佈局 --------------------------------------------------------------------------------------------
 .DashboardPage {
   // 頁面容器
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 // -- 組件 --------------------------------------------------------------------------------------------
 .DashboardPage__title {
   // 頁面標題
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
-  margin-bottom: 20px;
-  color: #303133;
+  margin-bottom: 24px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(79, 172, 247, 0.5);
 }
 
 .DashboardPage__card {
-  // 數據卡片
+  // 數據卡片 (毛玻璃效果)
   display: flex;
   align-items: center;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: rgba(25, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
 }
 
 .DashboardPage__card-icon {
   // 卡片圖示
-  font-size: 40px;
-  width: 60px;
-  height: 60px;
+  font-size: 32px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  margin-right: 16px;
+  border-radius: 50%;
+  margin-right: 20px;
   color: #fff;
-
-  &.is-blue {
-    background-color: #409eff;
-  }
-  &.is-green {
-    background-color: #67c23a;
-  }
-  &.is-orange {
-    background-color: #e6a23c;
-  }
-  &.is-red {
-    background-color: #f56c6c;
-  }
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
 }
 
 .DashboardPage__card-content {
@@ -140,14 +126,14 @@ definePageMeta({
 .DashboardPage__card-label {
   // 卡片標籤
   font-size: 14px;
-  color: #909399;
-  margin-bottom: 4px;
+  color: #a6aebb;
+  margin-bottom: 8px;
 }
 
 .DashboardPage__card-value {
   // 卡片數值
-  font-size: 22px;
+  font-size: 26px;
   font-weight: bold;
-  color: #606266;
+  color: #fff;
 }
 </style>

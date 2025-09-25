@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // -- 引入 --------------------------------------------------------------------------------------------
-import { ref } from 'vue';
+import { ref, nextTick, onMounted } from 'vue';
 import type { ElTree } from 'element-plus';
 
 // -- 資料 --------------------------------------------------------------------------------------------
@@ -129,10 +129,10 @@ onMounted(async () => {
   //- -- 頁面標題 --
   h1.PermissionManagementPage__title 權限管理
 
-  ElRow(:gutter="20")
+  ElRow(:gutter="24")
     //- -- 角色列表 --
     ElCol(:span="8")
-      ElCard(shadow="never")
+      ElCard(shadow="never" class="dark-card")
         template(#header)
           .clearfix
             span 角色列表
@@ -146,7 +146,7 @@ onMounted(async () => {
 
     //- -- 權限設定 --
     ElCol(:span="16")
-      ElCard(shadow="never")
+      ElCard(shadow="never" class="dark-card")
         template(#header)
           .clearfix
             span 權限設定
@@ -159,6 +159,7 @@ onMounted(async () => {
             node-key="id"
             default-expand-all
             :props="{ children: 'children', label: 'label' }"
+            class="dark-tree"
           )
 
 </template>
@@ -167,15 +168,36 @@ onMounted(async () => {
 // -- 佈局 --------------------------------------------------------------------------------------------
 .PermissionManagementPage {
   // 頁面容器
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 // -- 組件 --------------------------------------------------------------------------------------------
 .PermissionManagementPage__title {
   // 頁面標題
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
-  margin-bottom: 20px;
-  color: #303133;
+  margin-bottom: 24px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(79, 172, 247, 0.5);
+}
+
+.dark-card {
+  // 深色卡片
+  background-color: rgba(25, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  color: #fff;
+
+  :deep(.el-card__header) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+  }
 }
 
 .PermissionManagementPage__role-list {
@@ -186,16 +208,36 @@ onMounted(async () => {
     align-items: flex-start;
   }
   .el-radio-button {
+    width: 100%;
     margin-bottom: 10px;
     :deep(.el-radio-button__inner) {
       width: 100%;
       border-radius: 4px !important;
-      border: 1px solid #dcdfe6;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(0, 0, 0, 0.2);
+      color: #a6aebb;
+      box-shadow: none;
+    }
+    :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
+      background-color: #4facf7;
+      border-color: #4facf7;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(79, 172, 247, 0.5);
     }
   }
 }
 
 .PermissionManagementPage__permission-tree {
   // 權限樹
+  :deep(.dark-tree) {
+    background-color: transparent;
+    color: #a6aebb;
+    .el-tree-node__content:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .el-tree-node:focus > .el-tree-node__content {
+      background-color: rgba(79, 172, 247, 0.2);
+    }
+  }
 }
 </style>

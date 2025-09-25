@@ -112,7 +112,10 @@ const ApiSignIn = async (): Promise<boolean> => {
 
 <template lang="pug">
 .SignInPage
+  .SignInPage__background
   .SignInPage__container
+    .SignInPage__logo
+      img(src="/logo.svg" alt="Logo")
     h1.SignInPage__title 後台管理系統
     ElForm.SignInPage__form(
       ref="formRef"
@@ -125,7 +128,7 @@ const ApiSignIn = async (): Promise<boolean> => {
       ElFormItem(prop="username")
         ElInput(
           v-model="formModel.username"
-          placeholder="請輸入使用者名稱"
+          placeholder="使用者名稱 (admin)"
           size="large"
           maxlength="200"
         )
@@ -138,7 +141,7 @@ const ApiSignIn = async (): Promise<boolean> => {
         ElInput(
           v-model="formModel.password"
           type="password"
-          placeholder="請輸入密碼"
+          placeholder="密碼 (password)"
           show-password
           size="large"
           maxlength="200"
@@ -167,26 +170,60 @@ const ApiSignIn = async (): Promise<boolean> => {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f0f2f5;
+  overflow: hidden;
+  position: relative;
+}
+
+.SignInPage__background {
+  // 動態漸層背景
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .SignInPage__container {
-  // 登入框容器
-  width: 400px;
+  // 登入框容器 (毛玻璃效果)
+  width: 420px;
   padding: 40px;
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: rgba(25, 26, 46, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 // -- 組件 --------------------------------------------------------------------------------------------
+.SignInPage__logo {
+  // Logo
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  img {
+    height: 60px;
+    width: 60px;
+  }
+}
+
 .SignInPage__title {
   // 標題
   margin-bottom: 24px;
   font-size: 24px;
   font-weight: 600;
   text-align: center;
-  color: #303133;
+  color: #fff;
 }
 
 .SignInPage__form {
@@ -194,10 +231,26 @@ const ApiSignIn = async (): Promise<boolean> => {
   .el-form-item {
     margin-bottom: 24px;
   }
+
+  :deep(.el-input__wrapper) {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: none;
+    box-shadow: none;
+    color: #fff;
+  }
+  :deep(.el-input__inner) {
+    color: #fff;
+  }
 }
 
 .SignInPage__button {
   // 登入按鈕
   width: 100%;
+  background: linear-gradient(90deg, #4facf7, #00f2fe);
+  border: none;
+  &:hover, &:focus, &:active {
+    opacity: 0.9;
+    box-shadow: 0 0 15px rgba(79, 172, 247, 0.5);
+  }
 }
 </style>

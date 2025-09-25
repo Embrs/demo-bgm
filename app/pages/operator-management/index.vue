@@ -149,7 +149,7 @@ const onFormSubmit = (formData: any) => {
 
   //- -- 搜尋與操作區 --
   ElCard.OperatorManagementPage__toolbar(shadow="never")
-    ElForm(:inline="true" :model="searchForm")
+    ElForm(:inline="true" :model="searchForm" class="dark-form")
       ElFormItem(label="使用者名稱")
         ElInput(v-model="searchForm.username" placeholder="請輸入使用者名稱" maxlength="200")
       ElFormItem(label="角色")
@@ -161,18 +161,18 @@ const onFormSubmit = (formData: any) => {
 
   //- -- 操作人員列表 --
   ElCard.OperatorManagementPage__table-card(shadow="never")
-    ElTable(:data="tableData" stripe style="width: 100%")
+    ElTable(:data="tableData" stripe style="width: 100%" class="dark-table")
       ElTableColumn(prop="id" label="ID" width="80")
       ElTableColumn(prop="username" label="使用者名稱" width="180")
       ElTableColumn(prop="role" label="角色")
       ElTableColumn(prop="lastLogin" label="最後登入時間" width="200")
       ElTableColumn(prop="status" label="狀態" width="100")
         template(#default="{ row }")
-          ElTag(:type="row.status === '啟用' ? 'success' : 'danger'") {{ row.status }}
+          ElTag(:type="row.status === '啟用' ? 'success' : 'danger'" effect="dark") {{ row.status }}
       ElTableColumn(label="操作" width="180")
         template(#default="{ row }")
-          ElButton(size="small" @click="onClickEdit(row)") 編輯
-          ElButton(size="small" type="danger" @click="onClickDelete(row)") 刪除
+          ElButton(size="small" type="primary" link @click="onClickEdit(row)") 編輯
+          ElButton(size="small" type="danger" link @click="onClickDelete(row)") 刪除
 
   //- -- 新增/編輯對話框 --
   OperatorForm(
@@ -187,20 +187,32 @@ const onFormSubmit = (formData: any) => {
 // -- 佈局 --------------------------------------------------------------------------------------------
 .OperatorManagementPage {
   // 頁面容器
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 // -- 組件 --------------------------------------------------------------------------------------------
 .OperatorManagementPage__title {
   // 頁面標題
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
-  margin-bottom: 20px;
-  color: #303133;
+  margin-bottom: 24px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(79, 172, 247, 0.5);
 }
 
 .OperatorManagementPage__toolbar {
   // 工具列容器
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  background-color: rgba(25, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+
   :deep(.el-card__body) {
     display: flex;
     justify-content: space-between;
@@ -210,8 +222,43 @@ const onFormSubmit = (formData: any) => {
 
 .OperatorManagementPage__table-card {
   // 表格容器
+  background-color: rgba(25, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  overflow: hidden;
+
   :deep(.el-card__body) {
     padding: 0;
+  }
+}
+
+// -- 深色主題表單與表格 --
+:deep(.dark-form) {
+  .el-form-item__label {
+    color: #a6aebb;
+  }
+  .el-input__wrapper {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: none;
+  }
+  .el-input__inner {
+    color: #fff;
+  }
+}
+
+:deep(.dark-table) {
+  --el-table-tr-bg-color: transparent;
+  --el-table-border-color: rgba(255, 255, 255, 0.1);
+  --el-table-header-bg-color: rgba(255, 255, 255, 0.05);
+  --el-table-header-text-color: #e0e0e0;
+  --el-table-text-color: #a6aebb;
+  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.05);
+
+  background-color: transparent;
+
+  .el-table__header-wrapper th {
+    background-color: var(--el-table-header-bg-color);
   }
 }
 </style>
